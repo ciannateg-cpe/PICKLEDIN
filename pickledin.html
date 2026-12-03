@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PICKLEDIN</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css">
+  <style>
+    /* body and form font */
+    body, p, span, div, td, th, input, select, textarea, button, a, label, small {
+      font-family: 'Century Gothic', 'Trebuchet MS', sans-serif !important;
+    }
+
+    /* headings font */
+    h1, h2, h3, h4, h5, h6, .modal-title, .card-title, .hero-tagline {
+      font-family: 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif !important;
+      letter-spacing: 0.6px;
+    }
+
+    /* brand logo font */
+    .navbar-brand, .navbar-brand span, .hero-title, .hero-title span, footer h5, footer h5 span {
+      font-family: 'Garamond', 'Baskerville', 'Palatino Linotype', serif !important;
+      letter-spacing: 4px;
+      font-weight: 700 !important;
+    }
+
+    /* logo size */
+    .navbar-brand, .navbar-brand span {
+      font-size: 1.85rem !important;
+    }
+
+    /* page colors */
+    body {
+      background-color: #E2E8F0;
+      color: #0F172A;
+    }
+    .bg-navy { background-color: #0F172A !important; }
+    .text-navy { color: #0F172A !important; }
+    .bg-royal { background-color: #2563EB !important; }
+
+    /* section backgrounds */
+    .section-soft-blue {
+      background: linear-gradient(180deg, #DBEAFE 0%, #EFF6FF 100%);
+    }
+    .section-cool-slate {
+      background: linear-gradient(180deg, #E2E8F0 0%, #CBD5E1 100%);
+    }
+
+    /* hero banner style */
+    .hero-gradient {
+      position: relative;
+      background-image: linear-gradient(135deg, rgba(15, 23, 42, 0.88) 0%, rgba(23, 37, 84, 0.80) 60%, rgba(29, 78, 216, 0.72) 100%),
+                        url('https://pickleballcourtexperts.com/wp-content/uploads/picklball-size-court.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-bottom: 5px solid #0EA5E9;
+    }
+    .hero-ctto {
+      position: absolute;
+      bottom: 12px;
+      right: 18px;
+      color: rgba(226, 232, 240, 0.72);
+      font-size: 0.75rem;
+    }
+    .hero-title {
+      font-size: clamp(3.8rem, 7.2vw, 7.2rem);
+      line-height: 0.98;
+      letter-spacing: 6px;
+    }
+    @media (min-width: 992px) {
+      .hero-brand-shift {
+        margin-left: -42px;
+      }
+    }
+    .hero-tagline {
+      font-size: 2.15rem;
+      color: #E0F2FE;
+    }
+    .hero-cta-btn {
+      font-size: 1.05rem;
+      padding: 13px 32px !important;
+      border-radius: 10px !important;
+      letter-spacing: 1.4px;
+    }
+
+    /* hero venue card */
+    .venue-balanced-frame {
+      background-color: rgba(15, 23, 42, 0.88);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .venue-balanced-photo {
+      width: 100%;
+      height: 235px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .venue-balanced-info {
+      padding-top: 14px;
+    }
+
+    /* custom buttons */
+    .btn-navy {
+      background-color: #0F172A !important;
+      border: 1px solid #334155 !important;
+      color: #ffffff !important;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      border-radius: 6px;
+    }
+    .btn-navy:hover { background-color: #1E293B !important; color: #38BDF8 !important; }
+    .btn-royal {
+      background-color: #2563EB !important;
+      border-color: #2563EB !important;
+      color: #ffffff !important;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      border-radius: 8px;
+    }
+    .btn-royal:hover { background-color: #1D4ED8 !important; }
+    .btn-sky {
+      background-color: #0EA5E9 !important;
+      border-color: #0EA5E9 !important;
+      color: #0F172A !important;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+      border-radius: 8px;
+    }
+    .btn-sky:hover { background-color: #38BDF8 !important; }
+
+    /* step cards */
+    .info-card {
+      background-color: #F8FAFC;
+      border: none;
+      border-top: 4px solid #0EA5E9;
+      border-radius: 14px;
+    }
+    .step-number {
+      display: inline-block;
+      background-color: #0F172A;
+      color: #38BDF8;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 5px 14px;
+      border-radius: 6px;
+      letter-spacing: 1.5px;
+    }
+
+    /* court cards */
+    .court-card {
+      background: linear-gradient(180deg, #0F172A 0%, #1E293B 100%);
+      color: #F8FAFC;
+      border: none;
+      border-top: 4px solid #0EA5E9;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .court-img {
+      height: 215px;
+      object-fit: cover;
+      width: 100%;
+      border-bottom: 2px solid #0EA5E9;
+    }
+    .court-city-badge {
+      background-color: #0EA5E9;
+      color: #0F172A;
+      font-weight: 700;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+    .court-meta-text {
+      color: #CBD5E1;
+      font-size: 0.9rem;
+    }
+    .court-meta-text strong {
+      color: #38BDF8;
+    }
+
+    /* open and booked slot buttons */
+    .slot-open {
+      background-color: #DBEAFE;
+      border: 2px solid #0284C7;
+      color: #0F172A;
+      font-weight: bold;
+      border-radius: 10px;
+      letter-spacing: 0.8px;
+    }
+    .slot-open:hover {
+      background-color: #1D4ED8;
+      border-color: #1D4ED8;
+      color: #ffffff;
+    }
+    .slot-booked {
+      background-color: #94A3B8;
+      border: 2px solid #64748B;
+      color: #F8FAFC;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: not-allowed;
+    }
+
+    /* faq accordion */
+    .accordion-item {
+      border: none;
+      margin-bottom: 10px;
+      border-radius: 10px !important;
+      overflow: hidden;
+    }
+    .accordion-button {
+      font-family: 'Palatino Linotype', 'Book Antiqua', 'Georgia', serif !important;
+      font-weight: bold;
+      color: #0F172A;
+      background-color: #F8FAFC;
+    }
+    .accordion-button:not(.collapsed) {
+      background-color: #0F172A !important;
+      color: #38BDF8 !important;
+    }
+    .nav-link {
+      letter-spacing: 1.4px;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark bg-navy shadow sticky-top">
+    <div class="container py-2">
+      <a class="navbar-brand" href="#home"><span style="color: #0EA5E9;">PICKLED</span>IN</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link fw-bold text-white" href="#how-it-works">HOW IT WORKS</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold text-white" href="#featured-courts">COURTS</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold text-white" href="#court-rental">COURT RENTAL</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold text-white" href="#faqs">FAQS</a></li>
+          <li class="nav-item"><a class="nav-link fw-bold text-white" href="#contact">CONTACT</a></li>
+          <li class="nav-item"><a class="btn btn-sky btn-sm px-4 py-2" href="playerregistration.html">REGISTER</a></li>
+          <li class="nav-item"><button type="button" class="btn btn-sky btn-sm px-4 py-2" data-bs-toggle="modal" data-bs-target="#loginModal">LOGIN</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home" class="hero-gradient text-white py-5">
+    <div class="container py-4">
+      <div class="row align-items-center gy-4">
+        <div class="col-12 col-lg-7">
+          <div class="d-inline-block hero-brand-shift text-center">
+            <h1 class="hero-title fw-bold mb-3">PICKLED<span style="color: #38BDF8;">IN.</span></h1>
+            <p class="hero-tagline fst-italic my-3">&ldquo;TARA! Let's linked and locked IN&rdquo;</p>
+            <div class="d-flex flex-wrap justify-content-center gap-3 mt-4 pt-1">
+              <a href="playerregistration.html" class="btn btn-sky hero-cta-btn shadow">REGISTER NOW!</a>
+              <button type="button" class="btn btn-outline-light hero-cta-btn fw-bold" data-bs-toggle="modal" data-bs-target="#loginModal">MEMBER LOGIN</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-5">
+          <article class="venue-balanced-frame shadow-lg text-white">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJtdYOV9b0Vi7ClgxUpEFP29Fj9NEzx_3LxHcW75AZ6-ZDWe-9FXhIoBkf&s=10" alt="Play and Pickle Imus" class="venue-balanced-photo">
+            <div class="venue-balanced-info">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="small fw-bold text-info" style="letter-spacing: 1px;">IMUS, CAVITE</span>
+                <span class="small fw-bold text-light">&#8369;350 / HR</span>
+              </div>
+              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-1">
+                <div>
+                  <h4 class="fw-bold text-white mb-0">Play and Pickle</h4>
+                  <small class="text-light opacity-75">1A Malagasang Rd &bull; Courts &amp; Cafe</small>
+                </div>
+                <a href="#court-rental" class="btn btn-sky px-3 py-2" onclick="selectVenue('PLAY AND PICKLE - 1A MALAGASANG RD, IMUS')">BOOK SLOTS &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+    <div class="hero-ctto">CTTO: Paloo PH Court</div>
+  </header>
+
+  <main>
+    <section id="how-it-works" class="py-5 section-cool-slate">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-6 fw-bold text-navy mb-1">How PickledIn Works</h2>
+          <p class="text-dark mb-0">Reserve a court or join an Open Play match across Cavite in three easy steps.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-card shadow-sm p-4 text-center">
+              <div class="mb-3"><span class="step-number">STEP 01</span></div>
+              <h4 class="fw-bold text-navy mb-2">Pick a Court &amp; Slot</h4>
+              <p class="text-secondary mb-0">Browse 19 partner courts in Imus, Dasmari&ntilde;as, Silang, and Bacoor and choose your preferred date and playing hour.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-card shadow-sm p-4 text-center">
+              <div class="mb-3"><span class="step-number">STEP 02</span></div>
+              <h4 class="fw-bold text-navy mb-2">Lock In Your Booking</h4>
+              <p class="text-secondary mb-0">Sign in to your Player Dashboard to confirm your court reservation or grab an open spot in a scheduled Open Play group.</p>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 info-card shadow-sm p-4 text-center">
+              <div class="mb-3"><span class="step-number">STEP 03</span></div>
+              <h4 class="fw-bold text-navy mb-2">Link Up &amp; Play</h4>
+              <p class="text-secondary mb-0">Show your booking ID at the venue reception, rent paddles on-site if needed, and hit the court with fellow Cavite players.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="featured-courts" class="py-5 section-soft-blue">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-5 fw-bold text-navy mb-0">Featured Courts in Cavite</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-4">
+            <article class="card h-100 court-card shadow">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJtdYOV9b0Vi7ClgxUpEFP29Fj9NEzx_3LxHcW75AZ6-ZDWe-9FXhIoBkf&s=10" alt="Play and Pickle" class="court-img">
+              <div class="card-body p-4">
+                <span class="court-city-badge mb-2">IMUS, CAVITE</span>
+                <h4 class="fw-bold text-white mb-2">Play and Pickle</h4>
+                <p class="court-meta-text mb-2"><strong>Address:</strong> 1A Malagasang Rd, Imus, Cavite</p>
+                <p class="court-meta-text mb-0"><strong>Amenities:</strong> Spacious tournament-ready courts, beginner clinics, and Luntian Cafe lounge.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                <a href="#court-rental" class="btn btn-royal w-100 py-2" onclick="selectVenue('PLAY AND PICKLE - 1A MALAGASANG RD, IMUS')">BOOK PLAY AND PICKLE</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 court-card shadow">
+              <img src="https://filipinohomes123.s3.ap-southeast-1.amazonaws.com/homestv/articles/e007464b-6743-4193-b9c6-63823f6cd6ba.webp" alt="ALAB PICKLE" class="court-img">
+              <div class="card-body p-4">
+                <span class="court-city-badge mb-2">IMUS, CAVITE</span>
+                <h4 class="fw-bold text-white mb-2">ALAB PICKLE</h4>
+                <p class="court-meta-text mb-2"><strong>Address:</strong> Open Canal Rd, Malagasang II-C, Imus</p>
+                <p class="court-meta-text mb-0"><strong>Amenities:</strong> Tournament-grade courts, A/C lounge, and 24-hr weekend sessions.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                <a href="#court-rental" class="btn btn-royal w-100 py-2" onclick="selectVenue('ALAB PICKLE - OPEN CANAL RD, IMUS')">BOOK ALAB PICKLE</a>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-md-4">
+            <article class="card h-100 court-card shadow">
+              <img src="https://pickleboard.co/_next/image?url=https%3A%2F%2Fcdn.pickleboard.co%2Fimages%2Fcourts%2Fthe-pickle-yard-dasmarinas-dasmarinas-city-pickleboard.jpg&w=3840&q=75" alt="The Pickle Yard Dasmariñas" class="court-img">
+              <div class="card-body p-4">
+                <span class="court-city-badge mb-2">DASMARI&Ntilde;AS, CAVITE</span>
+                <h4 class="fw-bold text-white mb-2">The Pickle Yard</h4>
+                <p class="court-meta-text mb-2"><strong>Address:</strong> Juanito R. Remulla Sr. Rd, Sampaloc Uno</p>
+                <p class="court-meta-text mb-0"><strong>Amenities:</strong> Indoor warehouse courts open daily from 7:00 AM - 1:00 AM.</p>
+              </div>
+              <div class="card-footer bg-transparent border-0 pb-4 px-4">
+                <a href="#court-rental" class="btn btn-royal w-100 py-2" onclick="selectVenue('THE PICKLE YARD - SAMPALOC UNO, DASMARIÑAS')">BOOK THE PICKLE YARD</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="court-rental" class="py-5 section-cool-slate">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-6 fw-bold text-navy mb-1">Court Rental</h2>
+          <p class="text-dark mb-0">Select a venue on the right and click any open slot on the left to reserve.</p>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-7">
+            <div class="card h-100 shadow-sm rounded-4 p-4 bg-white border-0" style="border-top: 5px solid #0F172A !important;">
+              <div class="d-flex flex-wrap justify-content-between align-items-center bg-navy text-white px-4 py-3 rounded-3 mb-4 gap-2" style="border-left: 4px solid #0EA5E9;">
+                <span class="fw-bold" id="displayVenue">ALAB PICKLE - OPEN CANAL RD, IMUS</span>
+                <span class="badge bg-info text-dark fs-6">OCTOBER 26</span>
+              </div>
+
+              <div class="d-grid gap-3 my-auto">
+                <button type="button" class="btn slot-open d-flex justify-content-between align-items-center px-4 py-3" data-bs-toggle="modal" data-bs-target="#joinModal" onclick="setSlotBooking('6:00 AM - 7:00 AM')">
+                  <span class="fs-5">6:00 AM - 7:00 AM</span>
+                  <span class="badge bg-royal px-3 py-2">OPEN &mdash; BOOK NOW</span>
+                </button>
+                <button type="button" class="btn slot-open d-flex justify-content-between align-items-center px-4 py-3" data-bs-toggle="modal" data-bs-target="#joinModal" onclick="setSlotBooking('7:00 AM - 8:00 AM')">
+                  <span class="fs-5">7:00 AM - 8:00 AM</span>
+                  <span class="badge bg-royal px-3 py-2">OPEN &mdash; BOOK NOW</span>
+                </button>
+                <button type="button" class="btn slot-open d-flex justify-content-between align-items-center px-4 py-3" data-bs-toggle="modal" data-bs-target="#joinModal" onclick="setSlotBooking('8:00 AM - 9:00 AM')">
+                  <span class="fs-5">8:00 AM - 9:00 AM</span>
+                  <span class="badge bg-royal px-3 py-2">OPEN &mdash; BOOK NOW</span>
+                </button>
+                <button type="button" class="btn slot-booked d-flex justify-content-between align-items-center px-4 py-3" disabled>
+                  <span class="fs-5">9:00 AM - 10:00 AM</span>
+                  <span class="badge bg-secondary px-3 py-2">BOOKED</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-5">
+            <div class="card h-100 shadow-sm rounded-4 overflow-hidden border-0" style="border-top: 5px solid #2563EB !important;">
+              <img id="rentalVenueImg" src="https://filipinohomes123.s3.ap-southeast-1.amazonaws.com/homestv/articles/e007464b-6743-4193-b9c6-63823f6cd6ba.webp" alt="Selected Venue" class="w-100" style="height: 230px; object-fit: cover;">
+              <div class="p-4 flex-grow-1 d-flex flex-column justify-content-center" style="background-color: #DBEAFE;">
+                <label for="venueSelect" class="form-label fw-bold text-navy">Select Venue (19 Courts Available)</label>
+                <select id="venueSelect" class="form-select mb-3" onchange="updateVenuePreview(this.value)">
+                  <optgroup label="Imus, Cavite">
+                    <option value="ALAB PICKLE - OPEN CANAL RD, IMUS" selected>ALAB PICKLE - Open Canal Rd, Imus</option>
+                    <option value="PLAY AND PICKLE - 1A MALAGASANG RD, IMUS">Play and Pickle - 1A Malagasang Rd, Imus</option>
+                    <option value="PICKLE DRIVE PICKLEBALL COURT - BUHAY NA TUBIG, IMUS">Pickle Drive Pickleball Court - Buhay na Tubig, Imus</option>
+                    <option value="PICKLE HIDEAWAY IMUS - MOLAVE ST, IMUS">PICKLE HIDEAWAY IMUS - Molave St, Imus</option>
+                    <option value="KATAASAN PICKLEBALL COURT - MALAGASANG II-B, IMUS">KATAASAN PICKLEBALL COURT - Malagasang II-B, Imus</option>
+                  </optgroup>
+                  <optgroup label="Dasmari&ntilde;as, Cavite">
+                    <option value="THE PICKLEZONE LEISURE HUB - DASMARIÑAS">The Picklezone Leisure Hub - Aguinaldo Complex, Dasmari&ntilde;as</option>
+                    <option value="THE PICKLE YARD - SAMPALOC UNO, DASMARIÑAS">The Pickle Yard Dasmari&ntilde;as - Sampaloc Uno</option>
+                    <option value="ACTIVE8 PICKLEBALL HUB - DASMARIÑAS TECHNOPARK">Active8 Pickleball Hub - Dasmari&ntilde;as Technopark</option>
+                    <option value="MAIN PICKLE COURT - MOLINO-PALIPARAN RD, DASMARIÑAS">Main Pickle Court - Molino-Paliparan Rd, Dasmari&ntilde;as</option>
+                  </optgroup>
+                  <optgroup label="Silang, Cavite">
+                    <option value="DINK & DRIVE PICKLEBALL - AGUINALDO HWY, SILANG">Dink &amp; Drive Pickleball - Emilio Aguinaldo Hwy, Silang</option>
+                    <option value="POWERHOUSE PICKLEBALL CENTER - BIGA, SILANG">Powerhouse Pickleball and Badminton Center - Biga, Silang</option>
+                    <option value="DINK CENTRAL PH - TAIFINI, SILANG">Dink Central PH - Brgy. CW 1 Taifini, Silang</option>
+                    <option value="HIDEOUT PICKLEBALL COURT - KALUBKOB, SILANG">Hideout Pickleball Court - Kalubkob, Silang</option>
+                  </optgroup>
+                  <optgroup label="Bacoor, Cavite">
+                    <option value="OASIS PICKLEBALL COURTS - MOLINO, BACOOR">Oasis Pickleball Courts - Molino-Paliparan Rd, Bacoor</option>
+                    <option value="REBORN SMASH - MOLINO IV, BACOOR">Reborn Smash - Molino IV, BACOOR</option>
+                    <option value="PICKLE KIDS INDOOR COURT - SAN MIGUEL, BACOOR">Pickle kids - Indoor Pickleball Court, San Miguel, Bacoor</option>
+                    <option value="THE PICKLE PRIME - SALINAS 1, BACOOR">The Pickle Prime - Salinas 1, BACOOR</option>
+                    <option value="THE PICKLEBALL CLUB - NOMO, BACOOR">The Pickleball Club - 3F NOMO, Bacoor Blvd, Bacoor</option>
+                  </optgroup>
+                </select>
+
+                <label for="rentalDate" class="form-label fw-bold text-navy">Choose Date</label>
+                <input type="date" id="rentalDate" class="form-control" value="2026-10-26">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs" class="py-5 section-soft-blue">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="display-6 fw-bold text-navy mb-2">Frequently Asked Questions</h2>
+          <p class="text-dark mb-0">Got questions about court bookings, rates, or Open Play? Check our quick answers below.</p>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="accordion" id="faqLeft">
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem1">How do I book a court slot online?</button>
+                </h2>
+                <div id="faqItem1" class="accordion-collapse collapse show" data-bs-parent="#faqLeft">
+                  <div class="accordion-body small text-secondary">
+                    Register or log in as a Player, choose any of our 19 Cavite partner courts, pick your preferred date and hour, and confirm your booking directly on your dashboard.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem2">How much is the hourly court rental rate?</button>
+                </h2>
+                <div id="faqItem2" class="accordion-collapse collapse" data-bs-parent="#faqLeft">
+                  <div class="accordion-body small text-secondary">
+                    Rates vary per venue (typically between &#8369;300 to &#8369;450 per hour). You can view exact hourly rates inside the <strong>Explore All Venues</strong> tab after logging in.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem3">What is Open Play and who can join?</button>
+                </h2>
+                <div id="faqItem3" class="accordion-collapse collapse" data-bs-parent="#faqLeft">
+                  <div class="accordion-body small text-secondary">
+                    Open Play is a social rotation session open to Beginner, Intermediate, and Advanced players. Even if you come solo, you get matched with other players on court.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="accordion" id="faqRight">
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem4">Do partner courts rent out paddles and balls?</button>
+                </h2>
+                <div id="faqItem4" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+                  <div class="accordion-body small text-secondary">
+                    Yes, most partner courts in Imus, Dasmari&ntilde;as, Silang, and Bacoor provide paddle rentals and balls on-site. Just bring proper non-marking court shoes.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem5">Can I cancel or move my reservation?</button>
+                </h2>
+                <div id="faqItem5" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+                  <div class="accordion-body small text-secondary">
+                    Yes! Message us via the <strong>Send an Inquiry</strong> form below with your Booking ID at least 24 hours before your game so the admin can re-open your slot.
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion-item shadow-sm">
+                <h2 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faqItem6">How can a court owner partner with PickledIn?</button>
+                </h2>
+                <div id="faqItem6" class="accordion-collapse collapse" data-bs-parent="#faqRight">
+                  <div class="accordion-body small text-secondary">
+                    Send your venue name, city, and contact details using the inquiry form below and our Cavite network coordinator will reach out to onboard your court.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="py-5 section-cool-slate">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <div class="card shadow rounded-4 overflow-hidden border-0">
+              <div class="row g-0">
+                <aside class="col-12 col-md-5 bg-navy text-white p-4 p-md-5 d-flex flex-column justify-content-center">
+                  <h3 class="fw-bold mb-3">Play With Us &mdash; Send an Inquiry</h3>
+                  <p class="small text-light opacity-75 mb-4">Questions about tournaments, coaching clinics, slot rescheduling, or adding your court to PickledIn?</p>
+                  <div class="small text-info fw-bold">CAVITE CHAPTERS</div>
+                  <small class="text-light opacity-75">Imus &bull; Dasmari&ntilde;as &bull; Silang &bull; Bacoor</small>
+                </aside>
+                <div class="col-12 col-md-7 p-4 p-md-5 bg-white">
+                  <form id="inquiryForm" action="adboard.php" method="POST">
+                    <label for="playerName" class="form-label fw-bold">Full Name</label>
+                    <input type="text" class="form-control mb-3" id="playerName" name="name" placeholder="Juan Dela Cruz" required>
+
+                    <label for="playerEmail" class="form-label fw-bold">Email Address</label>
+                    <input type="email" class="form-control mb-3" id="playerEmail" name="email" placeholder="juan@example.com" required>
+
+                    <label for="messageText" class="form-label fw-bold">Message</label>
+                    <textarea class="form-control mb-3" id="messageText" name="message" rows="3" placeholder="Ask about court schedules or reservations..." required></textarea>
+
+                    <button type="button" class="btn btn-royal w-100 py-2" data-bs-toggle="modal" data-bs-target="#confirmModal">SEND MESSAGE</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-navy text-white py-4">
+    <div class="container text-center">
+      <h5 class="fw-bold mb-1"><span style="color: #0EA5E9;">PICKLED</span>IN</h5>
+      <p class="small text-light opacity-75 mb-0">All Players Linked In. Every Court Locked In. &bull; Cavite</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 overflow-hidden border-0">
+        <div class="modal-header bg-navy text-white">
+          <h5 class="modal-title fw-bold">PickledIn Member Login</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="loginForm" action="pdboard.php" method="POST">
+          <div class="modal-body p-4">
+            <label for="loginEmail" class="form-label fw-bold">Email Address</label>
+            <input type="email" class="form-control mb-3" id="loginEmail" name="email" placeholder="player@pickledin.com" required>
+
+            <label for="loginPass" class="form-label fw-bold">Password</label>
+            <input type="password" class="form-control mb-3" id="loginPass" name="password" required>
+
+            <div class="d-grid gap-2 mt-4">
+              <button type="submit" name="login_player" class="btn btn-royal py-2" onclick="setLoginRole('player')">Login as Player</button>
+            </div>
+
+            <div class="text-center mt-3 pt-3 border-top">
+              <small class="text-secondary d-block mb-2">Court Owner or Venue Staff?</small>
+              <button type="submit" name="login_admin" class="btn btn-navy btn-sm w-100 py-2" onclick="setLoginRole('admin')">Login as Admin</button>
+            </div>
+          </div>
+          <div class="modal-footer bg-light justify-content-between">
+            <a href="playerregistration.html" class="small fw-bold text-decoration-none text-primary">Create an account</a>
+            <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="joinModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 overflow-hidden border-0">
+        <div class="modal-header bg-navy text-white">
+          <h5 class="modal-title fw-bold">Confirm Reservation</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="mb-2 fw-bold">Selected Court &amp; Time Slot:</p>
+          <div class="alert alert-info fw-bold" id="selectedSessionText">Slot Details</div>
+          <p class="small text-secondary mb-0">Log in or register as a player to confirm your reservation.</p>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-navy" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#loginModal">Login to Book</button>
+          <a href="playerregistration.html" class="btn btn-royal">Register</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-3 overflow-hidden border-0">
+        <div class="modal-header bg-navy text-white">
+          <h5 class="modal-title fw-bold">Confirm Inquiry</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">Ready to send your message to the PickledIn community coordinator?</div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" form="inquiryForm" name="send_inquiry" class="btn btn-royal px-4">Yes, Send</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // court image links
+    var venueImages = {
+      "ALAB PICKLE - OPEN CANAL RD, IMUS": "https://filipinohomes123.s3.ap-southeast-1.amazonaws.com/homestv/articles/e007464b-6743-4193-b9c6-63823f6cd6ba.webp",
+      "PLAY AND PICKLE - 1A MALAGASANG RD, IMUS": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRJtdYOV9b0Vi7ClgxUpEFP29Fj9NEzx_3LxHcW75AZ6-ZDWe-9FXhIoBkf&s=10",
+      "PICKLE DRIVE PICKLEBALL COURT - BUHAY NA TUBIG, IMUS": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuAc1dLyvYzwUZwglSiRiC5XhO_poDvRfOWf9soEsE7usj5cn-MB0v7sY&s=10",
+      "PICKLE HIDEAWAY IMUS - MOLAVE ST, IMUS": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8029IOIQ2JmxBpLNTbR4Mw_3YiNaXjuOEekDQAcEpcto5DrOKYI3RB24&s=10",
+      "KATAASAN PICKLEBALL COURT - MALAGASANG II-B, IMUS": "https://images.pickleball-courts.net/courts/ph-calabarzon-cavite-imus-j12-pickledeck/1-thumbnail.jpg?v=20261023",
+      "THE PICKLEZONE LEISURE HUB - DASMARIÑAS": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ0fIhq4SKrPpCyvmfN92CGUW5Bu9uPuPeUZWOZYCOuJLmNh95AB3aPziA&s=10",
+      "THE PICKLE YARD - SAMPALOC UNO, DASMARIÑAS": "https://pickleboard.co/_next/image?url=https%3A%2F%2Fcdn.pickleboard.co%2Fimages%2Fcourts%2Fthe-pickle-yard-dasmarinas-dasmarinas-city-pickleboard.jpg&w=3840&q=75",
+      "ACTIVE8 PICKLEBALL HUB - DASMARIÑAS TECHNOPARK": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuUx6tVEQW4fp3Ime096bUrC1J90qTeHHnHvjr_jjQ-Ygq_cuOX1ipAd0&s=10",
+      "MAIN PICKLE COURT - MOLINO-PALIPARAN RD, DASMARIÑAS": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFRw7Z6fvY-qqdTPd9m7owVzq-sXmVXV3hjGNCEZTtb9OJYFeUD8UpVMtm&s=10",
+      "DINK & DRIVE PICKLEBALL - AGUINALDO HWY, SILANG": "https://cdn.prod.website-files.com/68c8a8f24ac3836441d76a47/69a0f32a5638f145fba9bbe9_venue.png",
+      "POWERHOUSE PICKLEBALL CENTER - BIGA, SILANG": "https://images.pickleball-courts.net/courts/ph-calabarzon-cavite-silang-powerhouse-pickleball-and-badminton-center/1-ok.jpg?v=20261023",
+      "DINK CENTRAL PH - TAIFINI, SILANG": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDPIJQ_igJTBiOns7FLkumzy3DMXBArQp4J3t3nmgyGnsV3LpUZEqEQJmi&s=10",
+      "HIDEOUT PICKLEBALL COURT - KALUBKOB, SILANG": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2CcHNROggg09CghPYVXCP1hnSAh6yR0kaffDRDmVHfieefIhmAcUq-58&s=10",
+      "OASIS PICKLEBALL COURTS - MOLINO, BACOOR": "https://images.pickleheads.com/auto_image/resize=w:1200,h:800,fit:crop/watermark=file:eKg44ZnRSugjDZp6RWIO,size:80,position:[bottom,right]/VtMJJW7pT5mUZe82tY43",
+      "REBORN SMASH - MOLINO IV, BACOOR": "https://images.pickleball-courts.net/courts/ph-calabarzon-cavite-bacoor-reborn-smash/1-ok.jpg?v=20261023",
+      "PICKLE KIDS INDOOR COURT - SAN MIGUEL, BACOOR": "https://images.pickleball-courts.net/courts/ph-calabarzon-cavite-bacoor-pickle-kids-indoor-pickleball-court/1-ok.jpg?v=20261023",
+      "THE PICKLE PRIME - SALINAS 1, BACOOR": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4VYrD-76WoaySfLTxrN8eq0AbInIMePFJCy_t6sMDJZrwPLGbS9Tr0v0&s=10",
+      "THE PICKLEBALL CLUB - NOMO, BACOOR": "https://images.thepicklebase.com/courts/the-pickleball-club-nomo/os-640w-f9484a86.webp"
+    };
+
+    // change court name and photo preview
+    function updateVenuePreview(venueValue) {
+      document.getElementById('displayVenue').textContent = venueValue;
+      if (venueImages[venueValue]) {
+        document.getElementById('rentalVenueImg').src = venueImages[venueValue];
+      }
+    }
+
+    // select court from cards
+    function selectVenue(venueValue) {
+      document.getElementById('venueSelect').value = venueValue;
+      updateVenuePreview(venueValue);
+    }
+
+    // show court and time slot in modal
+    function setSlotBooking(timeSlot) {
+      var venue = document.getElementById('venueSelect').value;
+      document.getElementById('selectedSessionText').textContent = venue + ' (' + timeSlot + ')';
+    }
+
+    // switch login form target for admin or player
+    function setLoginRole(role) {
+      document.getElementById('loginForm').action = (role === 'admin') ? 'adboard.php' : 'pdboard.php';
+    }
+  </script>
+</body>
+</html> 
